@@ -37,4 +37,7 @@ PLIST
 codesign --force --sign - "$app"
 ln -sfn "$app/Contents/MacOS/Herdr" "$HOME/.local/bin/herdr-app"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
+# A personal icon in the config folder replaces the stock one; it re-signs the app itself.
+brand="${HERDR_APP_HOME:-$HOME/.config/herdr-app}/brand/apply-icon.sh"
+[[ -f $brand ]] && sh "$brand" "$app"
 echo "Installed $app. Quit and reopen Herdr to use the new build."
